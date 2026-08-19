@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>All Plants — Ash &amp; Platinum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand"><span class="leaf">&#127807;</span> Ash &amp; Platinum</a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="plants.html" class="active">Plants</a></li>
+        <li><a href="orders.html">My Orders</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" data-open-cart aria-label="Open cart">
+        &#128717;
+        <span class="cart-badge">0</span>
+      </button>
+      <span data-auth-slot></span>
+      <button class="hamburger icon-btn" aria-label="Menu">&#9776;</button>
+    </div>
+  </div>
+</header>
+
+<section class="section" style="padding-top:44px;">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>All Plants</h2>
+        <p>Browse the full collection. Add to your cart, or buy a single plant right away.</p>
+      </div>
+    </div>
+
+    <div class="filter-bar" id="filterBar"></div>
+
+    <div class="plant-grid" id="plantGrid"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 Ash &amp; Platinum Plant Shop. All rights reserved.</span>
+      <span>Itahari, Koshi Province, Nepal</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Cart drawer -->
+<div class="overlay"></div>
+<aside class="cart-drawer">
+  <div class="cart-drawer-head">
+    <h3 style="margin:0;">Your Cart</h3>
+    <button class="modal-close" data-close-cart>&times;</button>
+  </div>
+  <div class="cart-drawer-body"></div>
+  <div class="cart-drawer-foot">
+    <div class="cart-total-row"><span>Total</span><span data-cart-total>NPR 0</span></div>
+    <button class="btn btn-primary btn-block" data-checkout-cart>Go to Checkout</button>
+  </div>
+</aside>
+
+<!-- Payment modal -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>Complete your purchase</h3>
+      <button class="modal-close" data-close-modal>&times;</button>
+    </div>
+    <div class="modal-body">
+      <div data-pay-step-main>
+        <div class="pay-summary">
+          <img data-pay-img src="" alt="" />
+          <div class="info">
+            <h4 data-pay-name></h4>
+            <div class="price" data-pay-unit-price></div>
+          </div>
+        </div>
+
+        <label style="font-size:0.82rem; font-weight:600; color:var(--charcoal);">Quantity</label>
+        <div class="qty-control">
+          <button type="button" data-qty-minus>&minus;</button>
+          <span data-qty-value>1</span>
+          <button type="button" data-qty-plus>&plus;</button>
+        </div>
+
+        <label style="font-size:0.82rem; font-weight:600; color:var(--charcoal);">Payment method</label>
+        <div class="pay-methods" style="margin-top:8px;">
+          <label class="pay-method" data-method="esewa">
+            <input type="radio" name="payMethod" value="esewa" />
+            <span class="pm-logo esewa">eSewa</span>
+            <span class="pm-info"><strong>Pay with eSewa</strong><span>Redirect to eSewa's secure checkout</span></span>
+          </label>
+          <div class="pay-details-box" data-esewa-box>
+            You'll be redirected to eSewa to confirm and complete this payment securely. You'll return here once it's done.
+          </div>
+
+          <label class="pay-method" data-method="bank">
+            <input type="radio" name="payMethod" value="bank" />
+            <span class="pm-logo bank">Bank</span>
+            <span class="pm-info"><strong>Direct Bank Transfer</strong><span>Transfer manually, then confirm below</span></span>
+          </label>
+          <div class="pay-details-box" data-bank-box>
+            <dl data-bank-fields>
+              <dt>Loading…</dt><dd></dd>
+            </dl>
+            <div class="field" style="margin-top:12px; margin-bottom:0;">
+              <label>Your transfer reference number</label>
+              <input type="text" data-bank-ref placeholder="e.g. TXN20260817123" />
+            </div>
+          </div>
+        </div>
+
+        <div class="total-line"><span>Total</span><span data-pay-total>NPR 0</span></div>
+        <button class="btn btn-primary btn-block" data-pay-submit>Complete Payment</button>
+      </div>
+
+      <div data-pay-step-success style="display:none; text-align:center; padding:10px 0;">
+        <div class="status-icon pending" style="margin:0 auto 16px;">&#9203;</div>
+        <h3>Payment submitted</h3>
+        <p data-success-msg style="color:var(--charcoal);"></p>
+        <button class="btn btn-primary btn-block" data-pay-done>View My Orders</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/payment.js"></script>
+<script src="js/plants.js"></script>
+</body>
+</html>

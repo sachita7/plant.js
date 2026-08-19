@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ash &amp; Platinum — Plants for Every Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand"><span class="leaf">&#127807;</span> Ash &amp; Platinum</a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="plants.html">Plants</a></li>
+        <li><a href="orders.html">My Orders</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" data-open-cart aria-label="Open cart">
+        &#128717;
+        <span class="cart-badge">0</span>
+      </button>
+      <span data-auth-slot></span>
+      <button class="hamburger icon-btn" aria-label="Menu">&#9776;</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="hero-eyebrow">Nursery-fresh &middot; Delivered with care</span>
+      <h1>Bring quiet, green life into every room.</h1>
+      <p class="lead">A small, considered collection of indoor plants, succulents and flowering favorites — chosen for people who want their space to feel a little more alive.</p>
+      <div class="hero-actions">
+        <a href="plants.html" class="btn btn-primary">Shop All Plants</a>
+        <a href="#why" class="btn btn-outline">Why Ash &amp; Platinum</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="https://images.unsplash.com/photo-1545165375-7c5f8c8c1b1a?w=900&q=80" alt="A collection of potted plants" onerror="this.src='https://images.unsplash.com/photo-1512428813834-c702c7702b78?w=900&q=80'"/>
+      <div class="hero-tag"><strong>12+ varieties</strong>hand-picked, healthy stock</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="why">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Featured this week</h2>
+        <p>A quick look at what's trending in the shop right now.</p>
+      </div>
+      <a href="plants.html" class="btn btn-outline btn-sm">View all plants →</a>
+    </div>
+    <div class="plant-grid" id="featuredGrid">
+      <p style="grid-column:1/-1;color:var(--ash-deep);">Loading plants…</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--white); border-top:1px solid var(--ash); border-bottom:1px solid var(--ash);">
+  <div class="container" style="display:grid; grid-template-columns:repeat(3,1fr); gap:32px;">
+    <div>
+      <h3 style="font-size:1.1rem;">Healthy on arrival</h3>
+      <p style="color:var(--charcoal); font-size:0.92rem;">Every plant is inspected before it leaves the nursery, and shipped in breathable, protective packaging.</p>
+    </div>
+    <div>
+      <h3 style="font-size:1.1rem;">Pay your way</h3>
+      <p style="color:var(--charcoal); font-size:0.92rem;">Checkout securely with eSewa, or transfer directly to our bank account — your choice.</p>
+    </div>
+    <div>
+      <h3 style="font-size:1.1rem;">Care that's included</h3>
+      <p style="color:var(--charcoal); font-size:0.92rem;">Every order comes with simple, plant-specific care notes so nothing is left to guesswork.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Ash &amp; Platinum</h4>
+        <p style="max-width:32ch;">A minimal plant shop for people who want their homes to breathe a little easier.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul><li><a href="plants.html">All Plants</a></li><li><a href="orders.html">My Orders</a></li></ul>
+      </div>
+      <div>
+        <h4>Account</h4>
+        <ul><li><a href="login.html">Log In</a></li><li><a href="register.html">Create Account</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Ash &amp; Platinum Plant Shop. All rights reserved.</span>
+      <span>Itahari, Koshi Province, Nepal</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Cart drawer -->
+<div class="overlay"></div>
+<aside class="cart-drawer">
+  <div class="cart-drawer-head">
+    <h3 style="margin:0;">Your Cart</h3>
+    <button class="modal-close" data-close-cart>&times;</button>
+  </div>
+  <div class="cart-drawer-body"></div>
+  <div class="cart-drawer-foot">
+    <div class="cart-total-row"><span>Total</span><span data-cart-total>NPR 0</span></div>
+    <button class="btn btn-primary btn-block" data-checkout-cart>Go to Checkout</button>
+  </div>
+</aside>
+
+<script src="js/main.js"></script>
+<script src="js/payment.js"></script>
+<script>
+async function loadFeatured() {
+  const grid = document.getElementById("featuredGrid");
+  try {
+    const data = await apiRequest("/plants");
+    const featured = data.plants.slice(0, 3);
+    grid.innerHTML = featured.map(p => `
+      <article class="plant-card" data-id="${p.id}">
+        <div class="plant-thumb">
+          <span class="plant-category-tag">${p.category}</span>
+          <img src="${p.image_url}" alt="${p.name}" loading="lazy" />
+        </div>
+        <div class="plant-body">
+          <h3>${p.name}</h3>
+          <p class="plant-desc">${p.description}</p>
+          <div class="plant-meta">
+            <div class="plant-price">NPR ${p.price.toLocaleString()}<br><small>per plant</small></div>
+            <div class="plant-stock">${p.stock} in stock</div>
+          </div>
+          <div class="plant-actions">
+            <button class="btn btn-outline btn-sm" data-add="${p.id}">Add to Cart</button>
+            <button class="btn btn-primary btn-sm" data-buy="${p.id}">Buy Now</button>
+          </div>
+        </div>
+      </article>
+    `).join("");
+
+    grid.querySelectorAll("[data-add]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const plant = featured.find(p => p.id === Number(btn.dataset.add));
+        LocalCart.add(plant, 1);
+        updateCartBadge();
+        showToast(`${plant.name} added to cart.`);
+      });
+    });
+    grid.querySelectorAll("[data-buy]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const plant = featured.find(p => p.id === Number(btn.dataset.buy));
+        openPaymentModal(plant);
+      });
+    });
+  } catch (err) {
+    grid.innerHTML = `<p style="grid-column:1/-1;color:var(--danger);">Couldn't load plants. Is the backend running?</p>`;
+  }
+}
+document.addEventListener("DOMContentLoaded", loadFeatured);
+</script>
+
+<!-- Payment modal -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>Complete your purchase</h3>
+      <button class="modal-close" data-close-modal>&times;</button>
+    </div>
+    <div class="modal-body">
+      <div data-pay-step-main>
+        <div class="pay-summary">
+          <img data-pay-img src="" alt="" />
+          <div class="info">
+            <h4 data-pay-name></h4>
+            <div class="price" data-pay-unit-price></div>
+          </div>
+        </div>
+
+        <label style="font-size:0.82rem; font-weight:600; color:var(--charcoal);">Quantity</label>
+        <div class="qty-control">
+          <button type="button" data-qty-minus>&minus;</button>
+          <span data-qty-value>1</span>
+          <button type="button" data-qty-plus>&plus;</button>
+        </div>
+
+        <label style="font-size:0.82rem; font-weight:600; color:var(--charcoal);">Payment method</label>
+        <div class="pay-methods" style="margin-top:8px;">
+          <label class="pay-method" data-method="esewa">
+            <input type="radio" name="payMethod" value="esewa" />
+            <span class="pm-logo esewa">eSewa</span>
+            <span class="pm-info"><strong>Pay with eSewa</strong><span>Redirect to eSewa's secure checkout</span></span>
+          </label>
+          <div class="pay-details-box" data-esewa-box>
+            You'll be redirected to eSewa to confirm and complete this payment securely. You'll return here once it's done.
+          </div>
+
+          <label class="pay-method" data-method="bank">
+            <input type="radio" name="payMethod" value="bank" />
+            <span class="pm-logo bank">Bank</span>
+            <span class="pm-info"><strong>Direct Bank Transfer</strong><span>Transfer manually, then confirm below</span></span>
+          </label>
+          <div class="pay-details-box" data-bank-box>
+            <dl data-bank-fields>
+              <dt>Loading…</dt><dd></dd>
+            </dl>
+            <div class="field" style="margin-top:12px; margin-bottom:0;">
+              <label>Your transfer reference number</label>
+              <input type="text" data-bank-ref placeholder="e.g. TXN20260817123" />
+            </div>
+          </div>
+        </div>
+
+        <div class="total-line"><span>Total</span><span data-pay-total>NPR 0</span></div>
+        <button class="btn btn-primary btn-block" data-pay-submit>Complete Payment</button>
+      </div>
+
+      <div data-pay-step-success style="display:none; text-align:center; padding:10px 0;">
+        <div class="status-icon pending" style="margin:0 auto 16px;">&#9203;</div>
+        <h3>Payment submitted</h3>
+        <p data-success-msg style="color:var(--charcoal);"></p>
+        <button class="btn btn-primary btn-block" data-pay-done>View My Orders</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

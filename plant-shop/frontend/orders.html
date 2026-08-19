@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Orders — Ash &amp; Platinum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+<style>
+  .order-row {
+    display: flex; align-items: center; gap: 16px;
+    background: var(--white); border: 1px solid var(--ash); border-radius: 6px;
+    padding: 16px 18px; margin-bottom: 14px;
+  }
+  .order-row img { width: 64px; height: 64px; object-fit: cover; border-radius: 4px; border: 1px solid var(--ash); }
+  .order-row .info { flex: 1; }
+  .order-row .info h4 { margin: 0 0 4px; font-size: 1rem; }
+  .order-row .info .meta { font-size: 0.8rem; color: var(--ash-deep); }
+  .status-pill {
+    font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    padding: 5px 10px; border-radius: 999px;
+  }
+  .status-pill.paid { background: #e6ecdf; color: var(--moss-deep); }
+  .status-pill.pending { background: #f2ecd8; color: #8a6d1f; }
+  .status-pill.failed { background: #f5e2df; color: var(--danger); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand"><span class="leaf">&#127807;</span> Ash &amp; Platinum</a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="plants.html">Plants</a></li>
+        <li><a href="orders.html" class="active">My Orders</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" data-open-cart aria-label="Open cart">
+        &#128717;<span class="cart-badge">0</span>
+      </button>
+      <span data-auth-slot></span>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container" style="max-width:760px;">
+    <div class="section-head">
+      <div>
+        <h2>My Orders</h2>
+        <p>Track the plants you've bought and their payment status.</p>
+      </div>
+    </div>
+    <div id="ordersList"></div>
+  </div>
+</section>
+
+<div class="overlay"></div>
+<aside class="cart-drawer">
+  <div class="cart-drawer-head">
+    <h3 style="margin:0;">Your Cart</h3>
+    <button class="modal-close" data-close-cart>&times;</button>
+  </div>
+  <div class="cart-drawer-body"></div>
+  <div class="cart-drawer-foot">
+    <div class="cart-total-row"><span>Total</span><span data-cart-total>NPR 0</span></div>
+    <button class="btn btn-primary btn-block" data-checkout-cart>Go to Checkout</button>
+  </div>
+</aside>
+
+<script src="js/main.js"></script>
+<script>
+async function loadOrders() {
+  const list = document.getElementById("ordersList");
+
+  if (!Auth.isLoggedIn()) {
+    list.innerHTML = `<div class="empty-state">
+      <p>Log in to see your orders.</p>
+      <a href="login.html" class="btn btn-primary btn-sm">Log In</a>
+    </div>`;
+    return;
+  }
+
+  try {
+    const data = await apiRequest("/orders", { auth: true });
+    if (data.orders.length === 0) {
+      list.innerHTML = `<div class="empty-state">
+        <p>No orders yet.</p>
+        <a href="plants.html" class="btn btn-primary btn-sm">Browse Plants</a>
+      </div>`;
+      return;
+    }
+    list.innerHTML = data.orders.map(o => `
+      <div class="order-row">
+        <img src="${o.image_url}" alt="${o.plant_name}" />
+        <div class="info">
+          <h4>${o.plant_name} <span style="color:var(--ash-deep); font-weight:500;">× ${o.quantity}</span></h4>
+          <div class="meta">Order #${o.id} &middot; ${o.payment_method === "esewa" ? "eSewa" : "Bank Transfer"} &middot; NPR ${o.total_price.toLocaleString()} &middot; ${new Date(o.created_at).toLocaleDateString()}</div>
+        </div>
+        <span class="status-pill ${o.payment_status}">${o.payment_status}</span>
+      </div>
+    `).join("");
+  } catch (err) {
+    list.innerHTML = `<p style="color:var(--danger);">Couldn't load orders: ${err.message}</p>`;
+  }
+}
+document.addEventListener("DOMContentLoaded", loadOrders);
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+node_modules/
+backend/.env
+backend/db/plantshop.db
+backend/db/plantshop.db-journal
+backend/db/plantshop.db-wal
+backend/db/plantshop.db-shm
+.DS_Store

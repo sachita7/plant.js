@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Log In — Ash &amp; Platinum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand"><span class="leaf">&#127807;</span> Ash &amp; Platinum</a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="plants.html">Plants</a></li>
+        <li><a href="orders.html">My Orders</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" data-open-cart aria-label="Open cart">
+        &#128717;<span class="cart-badge">0</span>
+      </button>
+      <span data-auth-slot></span>
+    </div>
+  </div>
+</header>
+
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h1>Welcome back</h1>
+    <p class="sub">Log in to check out and track your orders.</p>
+
+    <div class="form-msg" id="formMsg"></div>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" required placeholder="you@example.com" />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required placeholder="••••••••" />
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Log In</button>
+    </form>
+
+    <p class="auth-switch">New here? <a href="register.html">Create an account</a></p>
+  </div>
+</div>
+
+<div class="overlay"></div>
+<aside class="cart-drawer">
+  <div class="cart-drawer-head">
+    <h3 style="margin:0;">Your Cart</h3>
+    <button class="modal-close" data-close-cart>&times;</button>
+  </div>
+  <div class="cart-drawer-body"></div>
+  <div class="cart-drawer-foot">
+    <div class="cart-total-row"><span>Total</span><span data-cart-total>NPR 0</span></div>
+    <button class="btn btn-primary btn-block" data-checkout-cart>Go to Checkout</button>
+  </div>
+</aside>
+
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Payment Status — Ash &amp; Platinum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand"><span class="leaf">&#127807;</span> Ash &amp; Platinum</a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="plants.html">Plants</a></li>
+        <li><a href="orders.html">My Orders</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions"><span data-auth-slot></span></div>
+  </div>
+</header>
+
+<div class="status-card" id="statusCard">
+  <div class="status-icon pending" id="statusIcon">&#9203;</div>
+  <h2 id="statusTitle">Checking your payment…</h2>
+  <p id="statusText" style="color:var(--charcoal);">Please wait while we confirm this with eSewa.</p>
+  <a href="orders.html" class="btn btn-primary" style="margin-top:10px;">View My Orders</a>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+// eSewa redirects here with ?data=BASE64_PAYLOAD on success.
+async function verifyEsewaPayment() {
+  const params = new URLSearchParams(window.location.search);
+  const data = params.get("data");
+  const orderId = params.get("order_id");
+
+  const icon = document.getElementById("statusIcon");
+  const title = document.getElementById("statusTitle");
+  const text = document.getElementById("statusText");
+
+  if (!data) {
+    icon.className = "status-icon pending";
+    icon.innerHTML = "&#9203;";
+    title.textContent = "No payment data received";
+    text.textContent = orderId
+      ? `We couldn't find payment confirmation details for order #${orderId}. If you completed payment on eSewa, check "My Orders" shortly.`
+      : "This page is reached after completing payment on eSewa.";
+    return;
+  }
+
+  try {
+    const res = await fetch(`http://localhost:4000/api/payment/esewa/verify?data=${encodeURIComponent(data)}`);
+    const result = await res.json();
+
+    if (res.ok && result.status === "paid") {
+      icon.className = "status-icon ok";
+      icon.innerHTML = "&#10003;";
+      title.textContent = "Payment successful!";
+      text.textContent = `Your order #${result.order_id} has been confirmed. Thank you for shopping with us.`;
+      LocalCart.clear();
+      updateCartBadge();
+    } else {
+      icon.className = "status-icon fail";
+      icon.innerHTML = "&#10007;";
+      title.textContent = "Payment not completed";
+      text.textContent = result.error || "Something went wrong verifying this payment.";
+    }
+  } catch (err) {
+    icon.className = "status-icon fail";
+    icon.innerHTML = "&#10007;";
+    title.textContent = "Couldn't verify payment";
+    text.textContent = "Please check 'My Orders' or contact support with your order number.";
+  }
+}
+document.addEventListener("DOMContentLoaded", verifyEsewaPayment);
+</script>
+</body>
+</html>
